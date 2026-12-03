@@ -32,14 +32,16 @@ How do reported antimicrobial resistance patterns vary over time across selected
 
 ## Data Source
 
-Data were downloaded from the [WHO GLASS Dashboard](https://worldhealthorg.shinyapps.io/glass-dashboard/) in October 2026 as CSV files.
+Data were downloaded from the [WHO GLASS Dashboard](https://worldhealthorg.shinyapps.io/glass-dashboard/) between October and December 2026 as CSV files.
 
 | Pathogen | Antibiotic(s) | File(s) |
 |---|---|---|
+| *Acinetobacter* spp. | Amikacin, imipenem, meropenem | `Acinetobacter_Amikacin.csv`, `Acinetobacter_Imipenem.csv`, `Acinetobacter_Meropenem.csv` |
 | *Escherichia coli* | Third-generation cephalosporins, ceftriaxone, ciprofloxacin | `ecoli_3gc.csv`, `ecoli_ceftriaxone.csv`, `ecoli_ciprofloxacin.csv` |
-| *Streptococcus pneumoniae* | Ceftriaxone, penicillin | `pneumonia_cefriaxone.csv`, `pneumonia_penicillin.csv` |
+| *Klebsiella pneumoniae* | Ertapenem, imipenem, meropenem | `Klebsiellapneumoniae_ertapenem.csv`, `Klebsiellapneumoniae_Imipenem.csv`, `Klebsiellapneumoniae_Meropenem.csv` |
 | *Salmonella* spp. | Ceftriaxone, ciprofloxacin | `salmonella_cefriaxone.csv`, `salmonella_ciproflaxin.csv` |
 | *Staphylococcus aureus* | Methicillin (MRSA) | `straphylococcusareus_methicillin.csv` |
+| *Streptococcus pneumoniae* | Cefotaxime, ceftriaxone, penicillin | `pneumonia_cefriaxone.csv`, `pneumonia_penicillin.csv`, `staphylococcuspneumoniae_cefotaxime.csv`, `staphylococcuspneumoniae_cefriaxone.csv`, `staphylococcuspneumoniae_penicillin.csv` |
 
 - **Reporting period:** 2018–2023
 - **Countries:** all countries reporting data to GLASS for each pathogen–antibiotic combination
@@ -55,27 +57,24 @@ Data were downloaded from the [WHO GLASS Dashboard](https://worldhealthorg.shiny
 - **plotly:** Interactive graphs.
 - **tidyverse:** Data cleaning, filtering, and visualisation (includes dplyr and ggplot2).
 
-## Current Features
+## Features
 
-The dashboard has three interactive tabs, with data available for four pathogens:
+The dashboard has three interactive tabs, with data available for six pathogen groups:
 
-- **Pathogen selection:** choose between *E. coli*, *S. pneumoniae*, *Salmonella* spp., and *S. aureus*.
+- **Pathogen selection:** choose between *Acinetobacter* spp., *E. coli*, *K. pneumoniae*, *Salmonella* spp., *S. aureus*, and *S. pneumoniae*.
 - **Trends over time:** select an antibiotic and a country from drop-down menus and set a year range with a slider. An interactive line graph shows the percentage of resistant isolates for each year.
 - **Compare antibiotics:** select a country and a year to compare resistance across the available antibiotics in a bar chart. Colours distinguish an antibiotic class (third-generation cephalosporins) from single antibiotics, and a note explains that these results overlap because ceftriaxone belongs to that class.
 - **Compare countries:** select an antibiotic and a year to rank countries by resistance in a bar chart. Results can be filtered by WHO region, and one country can be highlighted for easier comparison.
 
-## Planned Features
-
-- Scientific validation of dashboard outputs against the source data.
-
 ## Scientific Considerations
 
 The dashboard describes reported surveillance data rather than predicting individual patient outcomes or recommending antibiotic treatments. Missing data, differences in reporting coverage, and indicator definitions are considered during analysis and interpretation.
+
 ## Project Status
 
-**Status: MVP complete, validation in progress**
+**Status: Complete**
 
-The core dashboard is working. Current work focuses on scientific validation of outputs against the source data and adding further features.
+The dashboard is finished, and its outputs have been scientifically validated against the source data. No new features are planned.
 
 ## AI-Assisted Development
 
@@ -87,11 +86,9 @@ The code in this repository is licensed under the MIT License. See `LICENSE.md` 
 
 The data in `data/` were obtained from WHO GLASS and remain subject to WHO's terms of use. They are not covered by this repository's license.
 
-
 ## Repository Structure
 
 - `app.R` — the Shiny dashboard
 - `explore.R` — data inspection and exploration script
 - `data/` — WHO GLASS data files (CSV)
 - `renv.lock`, `renv/`, `.Rprofile` — package environment for reproducibility
-
